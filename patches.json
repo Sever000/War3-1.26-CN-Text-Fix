@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "target": "Warcraft III 1.26 Game.dll (supported build only)",
+  "file_size": 12042240,
+  "source_sha256": "6D21BD9A0F9FBC8446F455C9E89AC994FED68174426FE608FCB9BAEFD4DEC53C",
+  "patched_sha256": "510CE98D62E7CD1BF28B98E539CA5ADD8D6AC54B2C52D6038FA02AAA40AC4951",
+  "patches": [
+    {"offset": "0x7BB959", "old": "DD053019946F", "new": "DD05C05B986F", "purpose": "glyph UV scale: 1/256 to existing 1/1024 constant"},
+    {"offset": "0x7C1CE2", "old": "C70000040000", "new": "C70000100000", "purpose": "reported texture pitch: 0x400 to 0x1000"},
+    {"offset": "0x7C1D28", "old": "C1E608", "new": "C1E60A", "purpose": "source row offset shift: 8 to 10"},
+    {"offset": "0x7C1DC7", "old": "81C600040000", "new": "81C600100000", "purpose": "destination row stride A: 1024 to 4096 bytes"},
+    {"offset": "0x7C1DED", "old": "740F", "new": "9090", "purpose": "clear reused glyph texture region before upload"},
+    {"offset": "0x7C1E0A", "old": "81C600040000", "new": "81C600100000", "purpose": "destination row stride B: 1024 to 4096 bytes"},
+    {"offset": "0x7C34C0", "old": "BA00010000", "new": "BA00040000", "purpose": "font atlas edge: 256 to 1024"},
+    {"offset": "0x7C4C3C", "old": "B800010000", "new": "B800040000", "purpose": "atlas allocator height: 256 to 1024"},
+    {"offset": "0x7C4C63", "old": "C7041000010000", "new": "C7041000040000", "purpose": "atlas allocator row width: 256 to 1024"},
+    {"offset": "0x7C5C79", "old": "0F84ED000000", "new": "0F849DFFFFFF", "purpose": "repeat glyph eviction until allocation succeeds"},
+    {"offset": "0xAACFB4", "old": "0000003B", "new": "0000003A", "purpose": "half texel inset: 1/512 to 1/2048 for a 1024 atlas"}
+  ]
+}

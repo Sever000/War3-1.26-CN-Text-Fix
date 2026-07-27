@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+
+# Game binaries / maps / archives (never redistribute)
+*.dll
+*.exe
+*.w3x
+*.w3m
+*.mpq
+*.asi
+*.mix
+*.bak
+*.backup
+
+# Local verification artifacts
+_verify/
+*.patched
