@@ -1,5 +1,9 @@
 # Warcraft III 1.26 中文叠字 / 错字修复
 
+## Windows 一键修补工具
+
+不想安装 Python 的用户可以直接在 [Releases](https://github.com/Sever000/War3-1.26-CN-Text-Fix/releases) 下载 `War3-1.26-CN-Text-Fix-v1.0.0.exe`。退出游戏后选择 `Game.dll`，点击“一键修复”即可；程序会自动校验版本并备份原文件。详细说明见 [`docs/GUI.md`](docs/GUI.md)。
+
 这是一个面向 **Warcraft III 1.26 特定 `Game.dll` 构建**的可复现修复工具，解决长时间游戏后中文叠字、错字、旧字形残留，并提供自定义地图 `war3map.wts` 的中文帮助页换行修复。
 
 > 仓库只包含补丁器源码、字节差异和说明，不包含 `Game.dll`、游戏程序、地图、字体或其他游戏资源。
