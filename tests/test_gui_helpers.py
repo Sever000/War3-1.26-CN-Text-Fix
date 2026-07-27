@@ -11,7 +11,9 @@ class GuiHelperTests(unittest.TestCase):
             root = Path(temp)
             expected = root / "Game.dll"
             expected.write_bytes(b"fixture")
-            self.assertEqual(detect_game_dll([root]), expected)
+            detected = detect_game_dll([root])
+            self.assertIsNotNone(detected)
+            self.assertTrue(detected.samefile(expected))
 
     def test_detect_game_dll_returns_none(self):
         with tempfile.TemporaryDirectory() as temp:

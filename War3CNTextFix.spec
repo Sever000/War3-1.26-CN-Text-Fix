@@ -24,7 +24,7 @@ exe = EXE(
     analysis.binaries,
     analysis.datas,
     [],
-    name="War3-1.26-CN-Text-Fix-v1.0.1",
+    name="War3-1.26-CN-Text-Fix-v1.0.2",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

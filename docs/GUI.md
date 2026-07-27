@@ -4,8 +4,8 @@
 
 在 GitHub 仓库的 **Releases** 页面下载：
 
-- `War3-1.26-CN-Text-Fix-v1.0.1.exe`
-- `War3-1.26-CN-Text-Fix-v1.0.1.sha256`（可选，用于校验下载完整性）
+- `War3-1.26-CN-Text-Fix-v1.0.2.exe`
+- `War3-1.26-CN-Text-Fix-v1.0.2.sha256`（可选，用于校验下载完整性）
 
 EXE 由仓库源码使用 PyInstaller 构建。
 

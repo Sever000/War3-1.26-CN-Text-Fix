@@ -22,7 +22,7 @@ from .core import (
 )
 
 APP_NAME = "Warcraft III 1.26 中文文字修复工具"
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 
 STATE_LABELS = {

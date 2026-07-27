@@ -23,5 +23,5 @@ jobs:
         with:
           generate_release_notes: true
           files: |
-            dist/War3-1.26-CN-Text-Fix-v1.0.1.exe
-            dist/War3-1.26-CN-Text-Fix-v1.0.1.sha256
+            dist/War3-1.26-CN-Text-Fix-v1.0.2.exe
+            dist/War3-1.26-CN-Text-Fix-v1.0.2.sha256
