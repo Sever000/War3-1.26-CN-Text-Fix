@@ -19,12 +19,13 @@ class GuiHelperTests(unittest.TestCase):
 
     def test_state_text_for_unknown_hash(self):
         text = state_to_text("unsupported-hash:ABC123")
-        self.assertIn("不在支持列表", text)
+        self.assertIn("版本校验未通过", text)
         self.assertIn("ABC123", text)
 
     def test_backup_path(self):
-        path = Path(r"C:\Games\War3\Game.dll")
-        self.assertEqual(backup_path_for(path).name, "Game.dll.war3-cn-text-fix.bak")
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "Game.dll"
+            self.assertEqual(backup_path_for(path).name, "Game.dll.war3-cn-text-fix.bak")
 
 
 if __name__ == "__main__":

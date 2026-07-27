@@ -4,10 +4,10 @@
 
 在 GitHub 仓库的 **Releases** 页面下载：
 
-- `War3-1.26-CN-Text-Fix-v1.0.0.exe`
-- `War3-1.26-CN-Text-Fix-v1.0.0.sha256`（可选，用于校验下载完整性）
+- `War3-1.26-CN-Text-Fix-v1.0.1.exe`
+- `War3-1.26-CN-Text-Fix-v1.0.1.sha256`（可选，用于校验下载完整性）
 
-EXE 是由仓库源码使用 PyInstaller 生成的单文件程序，不携带任何游戏文件。
+EXE 由仓库源码使用 PyInstaller 构建。
 
 ## 一键修复
 
@@ -27,6 +27,6 @@ EXE 是由仓库源码使用 PyInstaller 生成的单文件程序，不携带任
 
 点击“修复 war3map.wts”，选择已经从地图解包出来的 `war3map.wts`。程序会规范为 UTF-8 BOM + CRLF，并在发生修改时保留备份。处理后需使用自己的地图编辑工具将文件导回地图。
 
-## Windows 提示
+## 文件校验
 
-此项目未购买商业代码签名证书，首次运行时 Windows SmartScreen 可能显示未知发布者。可以先使用 Release 同时提供的 SHA-256 文件核对下载结果，并从仓库源码自行构建。
+下载后使用 Release 同时提供的 SHA-256 文件核对 EXE；也可以从仓库源码自行构建。

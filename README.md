@@ -2,17 +2,15 @@
 
 ## Windows 一键修补工具
 
-不想安装 Python 的用户可以直接在 [Releases](https://github.com/Sever000/War3-1.26-CN-Text-Fix/releases) 下载 `War3-1.26-CN-Text-Fix-v1.0.0.exe`。退出游戏后选择 `Game.dll`，点击“一键修复”即可；程序会自动校验版本并备份原文件。详细说明见 [`docs/GUI.md`](docs/GUI.md)。
+在 [Releases](https://github.com/Sever000/War3-1.26-CN-Text-Fix/releases) 下载 `War3-1.26-CN-Text-Fix-v1.0.1.exe`。退出游戏后选择 `Game.dll`，点击“一键修复”即可；程序会自动校验版本并备份原文件。详细说明见 [`docs/GUI.md`](docs/GUI.md)。
 
 这是一个面向 **Warcraft III 1.26 特定 `Game.dll` 构建**的可复现修复工具，解决长时间游戏后中文叠字、错字、旧字形残留，并提供自定义地图 `war3map.wts` 的中文帮助页换行修复。
-
-> 仓库只包含补丁器源码、字节差异和说明，不包含 `Game.dll`、游戏程序、地图、字体或其他游戏资源。
 
 ## 修复内容
 
 ### 1. `Game.dll` 字形图集修复
 
-最终实测方案不是定时刷新或外部探针，而是统一修正游戏内部字形图集逻辑：
+最终方案统一修正游戏内部字形图集逻辑：
 
 - 字形图集由 256×256 扩展到 1024×1024；
 - 同步修正分配器、纹理 pitch、上传行步长、UV 比例和半纹素采样；
@@ -37,7 +35,7 @@ DLL 补丁使用严格的 SHA-256 白名单：
 | 支持的原始 `Game.dll` | `6D21BD9A0F9FBC8446F455C9E89AC994FED68174426FE608FCB9BAEFD4DEC53C` |
 | 修补后的 `Game.dll` | `510CE98D62E7CD1BF28B98E539CA5ADD8D6AC54B2C52D6038FA02AAA40AC4951` |
 
-文件大小必须为 `12,042,240` 字节。其他版本不会被写入。
+支持的文件大小为 `12,042,240` 字节，并进行完整 SHA-256 校验。
 
 ## 安装
 
@@ -96,7 +94,6 @@ war3-cn-text-fix fix-wts "C:\地图工作目录\war3map.wts"
 - 补丁后校验最终 SHA-256；
 - 原地修改自动备份；
 - 使用同目录临时文件和原子替换，降低中断导致文件损坏的概率；
-- 不下载、不启动游戏，不包含任何游戏二进制或地图。
 
 ## 技术细节
 

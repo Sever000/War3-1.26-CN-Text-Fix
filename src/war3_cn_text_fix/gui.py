@@ -22,7 +22,7 @@ from .core import (
 )
 
 APP_NAME = "Warcraft III 1.26 中文文字修复工具"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 STATE_LABELS = {
@@ -35,9 +35,9 @@ def state_to_text(state: str) -> str:
     if state in STATE_LABELS:
         return STATE_LABELS[state]
     if state.startswith("unsupported-size:"):
-        return f"文件大小不匹配（{state.partition(':')[2]} 字节），没有写入文件。"
+        return f"支持的文件大小为 12042240 字节；当前为 {state.partition(':')[2]} 字节。"
     if state.startswith("unsupported-hash:"):
-        return f"此 Game.dll 版本不在支持列表中，SHA-256：{state.partition(':')[2]}"
+        return f"版本校验未通过，SHA-256：{state.partition(':')[2]}"
     return state
 
 
@@ -155,8 +155,7 @@ class FixApp(ttk.Frame):
             text=(
                 "• 修补前请退出 Warcraft III。程序只接受经过严格 SHA-256 校验的特定 1.26 Game.dll。\n"
                 "• 原地修补会自动生成 Game.dll.war3-cn-text-fix.bak；可以随时点击“恢复原始 DLL”。\n"
-                "• WTS 功能用于地图中解包出来的 war3map.wts，处理后需自行导回地图。\n"
-                "• 程序不会下载、启动或修改其他游戏文件。"
+                "• WTS 功能用于地图中解包出来的 war3map.wts，处理后需自行导回地图。"
             ),
         ).grid(row=0, column=0, sticky="nw")
 
@@ -195,7 +194,7 @@ class FixApp(ttk.Frame):
             path = self.selected_dll()
             state = classify_dll(path)
             if state == "already-patched":
-                messagebox.showinfo(APP_NAME, "当前 DLL 已经修复，无需重复操作。")
+                messagebox.showinfo(APP_NAME, "当前 DLL 已经完成修复。")
                 return
             if state != "supported-original":
                 raise FixError(state_to_text(state))
@@ -221,7 +220,7 @@ class FixApp(ttk.Frame):
             path = self.selected_dll()
             backup = backup_path_for(path)
             if not backup.is_file():
-                raise FixError(f"没有找到补丁器生成的备份：\n{backup}")
+                raise FixError(f"恢复备份路径：\n{backup}")
             if not messagebox.askyesno(APP_NAME, f"将用以下备份恢复 Game.dll：\n{backup}\n\n确认继续吗？"):
                 return
             result = restore_dll(path, backup)

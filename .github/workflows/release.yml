@@ -12,8 +12,8 @@ jobs:
   windows-exe:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - run: python -m pip install --upgrade pip pyinstaller
@@ -23,5 +23,5 @@ jobs:
         with:
           generate_release_notes: true
           files: |
-            dist/War3-1.26-CN-Text-Fix-v1.0.0.exe
-            dist/War3-1.26-CN-Text-Fix-v1.0.0.sha256
+            dist/War3-1.26-CN-Text-Fix-v1.0.1.exe
+            dist/War3-1.26-CN-Text-Fix-v1.0.1.sha256
